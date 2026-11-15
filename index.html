@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B2Y74NKK4B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-B2Y74NKK4B');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>いろまぜデコケーキ｜R・G・Bのクリームで遊ぶ色当てゲーム</title>
+  <meta name="description" content="お客さんが注文した色に、R・G・Bのクリームをまぜて近づける色当てゲーム。カラーコードで注文されることも。全10問、問題は毎回ちがいます。">
+  <meta property="og:title" content="いろまぜデコケーキ｜R・G・Bのクリームで遊ぶ色当てゲーム">
+  <meta property="og:description" content="R・G・Bのクリームをまぜまぜ、色当てゲーム。注文どおりの色でケーキをデコレーションしよう。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hizumippc.github.io/mix-color/">
+  <meta property="og:site_name" content="いろまぜデコケーキ">
+  <meta property="og:image" content="https://hizumippc.github.io/mix-color/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="R・G・Bのクリームをまぜて注文の色を当てるゲーム「いろまぜデコケーキ」">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&amp;display=swap&amp;text=%E3%81%84%E3%82%8D%E3%81%BE%E3%81%9C%E3%83%87%E3%82%B3%E3%82%B1%E3%83%BC%E3%82%AD">
+  <link rel="canonical" href="https://hizumippc.github.io/mix-color/">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="logo">いろまぜ<span>デコケーキ</span></h1>
+    <p class="tagline">R・G・Bのクリームをまぜまぜ、色当てゲーム</p>
+  </header>
+
+  <main>
+    <!-- スタート画面 -->
+    <section id="screen-start" class="screen is-active">
+      <div class="card case start-card">
+        <div class="start-visual shelf" aria-hidden="true" id="start-visual"></div>
+        <h2>あそびかた</h2>
+        <ol class="howto">
+          <li>お客さんが、ほしいクリームの色を注文します。</li>
+          <li>赤・緑・青の3つのつまみでクリームの色を混ぜて、「しぼる！」を押します。</li>
+          <li>コードで注文されたら、合うクリームを選びます。</li>
+          <li>こまったら「ヒント」も使えます（1問1回、-10点）。</li>
+          <li>全10問。問題は毎回ちがいます。</li>
+        </ol>
+
+        <p class="seed-note" id="seed-note" hidden></p>
+
+        <button type="button" class="btn btn-primary btn-main" id="btn-start">はじめる</button>
+      </div>
+    </section>
+
+    <!-- ゲーム画面 -->
+    <section id="screen-game" class="screen">
+      <div class="game-layout">
+        <div class="panel panel-left">
+          <div class="round-bar">
+            <span class="round-num" id="round-num">1 / 10</span>
+            <span class="score-now">点数 <b id="score-now">0</b></span>
+          </div>
+
+          <div class="order">
+            <div class="customer" id="customer" aria-hidden="true"></div>
+            <div class="bubble" id="bubble"></div>
+          </div>
+
+          <!-- 混ぜる問題 -->
+          <div class="mixer" id="mixer">
+            <div class="dial" data-ch="0">
+              <span class="dial-name"><i class="dot-r"></i>R</span>
+              <button type="button" class="dial-btn" data-step="-1" aria-label="赤を減らす">−</button>
+              <input type="range" min="0" max="15" step="1" aria-label="赤の量">
+              <button type="button" class="dial-btn" data-step="1" aria-label="赤を増やす">＋</button>
+              <span class="dial-val">F</span>
+            </div>
+            <div class="dial" data-ch="1">
+              <span class="dial-name"><i class="dot-g"></i>G</span>
+              <button type="button" class="dial-btn" data-step="-1" aria-label="緑を減らす">−</button>
+              <input type="range" min="0" max="15" step="1" aria-label="緑の量">
+              <button type="button" class="dial-btn" data-step="1" aria-label="緑を増やす">＋</button>
+              <span class="dial-val">F</span>
+            </div>
+            <div class="dial" data-ch="2">
+              <span class="dial-name"><i class="dot-b"></i>B</span>
+              <button type="button" class="dial-btn" data-step="-1" aria-label="青を減らす">−</button>
+              <input type="range" min="0" max="15" step="1" aria-label="青の量">
+              <button type="button" class="dial-btn" data-step="1" aria-label="青を増やす">＋</button>
+              <span class="dial-val">F</span>
+            </div>
+          </div>
+
+          <!-- 選ぶ問題 -->
+          <div class="bowls" id="bowls" hidden></div>
+
+          <p class="msg" id="msg" role="status" aria-live="polite"></p>
+
+          <div class="game-actions">
+            <button type="button" class="btn btn-primary btn-main" id="btn-check">しぼる！</button>
+            <button type="button" class="btn btn-primary btn-main" id="btn-next" hidden>つぎへ</button>
+            <div class="sub-actions" id="sub-actions">
+              <button type="button" class="btn btn-sub" id="btn-hint">ヒント(-10点)</button>
+            </div>
+          </div>
+
+
+          <details class="help" id="help">
+            <summary>カラーコードのしくみ</summary>
+            <div class="help-body">
+              <p><code>#F8A</code> のようなコードは、<b>赤・緑・青</b>の光の量を左から順に書いたものです。</p>
+              <p>量は <code>0 1 2 … 9 A B C D E F</code> の16段階。<code>0</code> がゼロで、<code>F</code> がいちばん多い量です。</p>
+              <ul>
+                <li>全部 <code>F</code>（<code>#FFF</code>）は白、全部 <code>0</code>（<code>#000</code>）は黒。</li>
+                <li>3つが同じ量だと、白〜グレー〜黒になります。</li>
+                <li>赤＋緑で黄色、赤＋青でピンク・紫、緑＋青で水色になります。</li>
+                <li>絵の具とちがい、光は混ぜるほど明るくなります。</li>
+              </ul>
+              <p><code>#F8A</code> は <code>#FF88AA</code> の省略形です。1文字ずつ2回くり返すと、6けたのコードになります。</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="panel panel-right">
+          <div class="stage shelf case" id="stage"></div>
+          <div class="compare" id="compare" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 結果画面 -->
+    <section id="screen-result" class="screen">
+      <div class="card case result-card">
+        <p class="result-label" id="result-label">本日のデコケーキ完成度</p>
+        <p class="result-score"><span id="result-score">0</span><small>点</small></p>
+        <p class="result-title" id="result-title"></p>
+        <p class="result-comment" id="result-comment"></p>
+        <div class="result-cakes" id="result-cakes"></div>
+        <div class="actions center">
+          <a class="btn btn-x" id="btn-share" target="_blank" rel="noopener">Xでシェアする</a>
+          <button type="button" class="btn btn-primary" id="btn-again">新しい問題であそぶ</button>
+          <button type="button" class="btn" id="btn-same">同じ問題でもう一度</button>
+          <button type="button" class="btn btn-ghost" id="btn-top">モードを選びなおす</button>
+        </div>
+        <p class="result-tip">シェアしたリンクからは、友だちも同じ問題・同じモードに挑戦できます。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <details>
+      <summary>プライバシーについて</summary>
+      <p>このサイトは、利用状況を知るためにGoogleアナリティクスを使うことがあります。Googleアナリティクスはクッキーを使って、個人を特定しない形でアクセス情報を集めます。選んだ色や点数をこのサイトが保存することはありません。くわしくは<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleのポリシー</a>をご覧ください。</p>
+      <p>タイトルの文字には、Google Fonts（Googleが配っているフォント）を読み込んでいます。</p>
+    </details>
+    <ul class="footer-links">
+      <li><a href="https://www.instagram.com/macha_mama_zaitaku/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://fori.io/macha-ppc" target="_blank" rel="noopener">foriio</a></li>
+      <li><a href="https://github.com/hizumippc" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+    <p class="copyright">&copy; <span id="copy-year">2026</span> <span class="brand">POSIPRO CREATE</span> All Rights Reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
